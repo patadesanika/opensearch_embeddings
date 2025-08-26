@@ -7,7 +7,7 @@ from PIL import Image
 
 load_dotenv()
 
-# Initialize parser
+
 parser = LlamaParse(
     result_type="markdown",
     api_key="llx-kLncVE0a8YT6EUJsPrzTN4U2lvVmDQKPr375ZBrrc9He0xge",  
@@ -45,7 +45,7 @@ for filename in os.listdir(image_dir):
                     end = start + chunk_size
                     chunk = text[start:end]
                     chunks.append(chunk.strip())
-                    start = end - overlap  # maintain overlap for context
+                    start = end - overlap  
                 return chunks
 
             chunks = chunk_text(extracted_text)
@@ -57,7 +57,7 @@ for filename in os.listdir(image_dir):
                     f.write(chunk)
                 print(f"Chunk {i+1} saved to: {chunk_path}")
 
-            # Save to file
+            
             output_path = os.path.join(output_dir, f"{os.path.splitext(filename)[0]}.txt")
             with open(output_path, "w", encoding="utf-8") as f:
                 f.write(extracted_text)

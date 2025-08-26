@@ -8,10 +8,10 @@ from sentence_transformers import SentenceTransformer
 from opensearchpy import OpenSearch
 import uuid
 
-# Load environment variables
+
 load_dotenv()
 
-# Initialize LlamaParse
+
 parser = LlamaParse(
     result_type="markdown",
     api_key="llx-kLncVE0a8YT6EUJsPrzTN4U2lvVmDQKPr375ZBrrc9He0xge",
@@ -20,10 +20,10 @@ parser = LlamaParse(
     language="en"
 )
 
-# Initialize embedding model
+
 embedder = SentenceTransformer("all-MiniLM-L6-v2")  # 384-dim
 
-# Connect to OpenSearch
+
 client = OpenSearch(
     hosts=[{'host': 'localhost', 'port': 9200}],
     http_auth=('admin', 'YourStrongPassword123!'),
@@ -32,7 +32,7 @@ client = OpenSearch(
     ssl_show_warn=False
 )
 
-# Create index with knn_vector mapping
+
 index_name = "image_chunks_vector"
 if not client.indices.exists(index=index_name):
     client.indices.create(
@@ -62,7 +62,7 @@ if not client.indices.exists(index=index_name):
         }
     )
 
-# Directories
+
 image_dir = "images"
 supported_formats = (".jpg", ".jpeg", ".png", ".bmp", ".tiff")
 
@@ -76,11 +76,11 @@ def chunk_text(text, chunk_size=500, overlap=50):
         start = end - overlap
     return chunks
 
-# Process each image
+
 for filename in os.listdir(image_dir):
     if filename.lower().endswith(supported_formats):
         image_path = os.path.join(image_dir, filename)
-        print(f"\n🔍 Processing: {filename}")
+        print(f"\n Processing: {filename}")
 
         try:
             documents = parser.load_data(image_path)
@@ -102,7 +102,7 @@ for filename in os.listdir(image_dir):
                 }
 
                 client.index(index=index_name, body=doc, id=str(uuid.uuid4()))
-                print(f"✅ Indexed chunk {i+1} of {filename}")
+                print(f"Indexed chunk {i+1} of {filename}")
 
         except Exception as e:
-            print(f"❌ Error processing {filename}: {e}")
+            print(f"Error processing {filename}: {e}")
